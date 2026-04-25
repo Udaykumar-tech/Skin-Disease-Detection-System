@@ -1,0 +1,58 @@
+-- =================================================
+-- Skin Disease Detection System - Oracle DB Schema
+-- Author: Ramanaboina Venkata Uday Kumar
+-- =================================================
+
+-- Create sequence for primary key
+CREATE SEQUENCE PRED_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    NOCACHE
+    NOCYCLE;
+
+-- Create main predictions table
+CREATE TABLE SKIN_PREDICTIONS (
+    ID               NUMBER DEFAULT PRED_SEQ.NEXTVAL PRIMARY KEY,
+    IMAGE_NAME       VARCHAR2(255)  NOT NULL,
+    IMAGE_PATH       VARCHAR2(500),
+    PREDICTED_DISEASE VARCHAR2(100) NOT NULL,
+    CONFIDENCE_SCORE NUMBER(5,2),
+    SEVERITY_LEVEL   VARCHAR2(20)
+        CHECK (SEVERITY_LEVEL IN ('HIGH', 'MEDIUM', 'LOW', 'NONE', 'UNKNOWN')),
+    RECOMMENDATION   CLOB,
+    PATIENT_NAME     VARCHAR2(100),
+    PATIENT_AGE      NUMBER(3),
+    STATUS           VARCHAR2(20) DEFAULT 'COMPLETED'
+        CHECK (STATUS IN ('PENDING', 'COMPLETED', 'FAILED')),
+    CREATED_AT       TIMESTAMP DEFAULT SYSTIMESTAMP,
+    UPDATED_AT       TIMESTAMP DEFAULT SYSTIMESTAMP
+);
+
+-- Index for fast disease search
+CREATE INDEX IDX_PREDICTED_DISEASE ON SKIN_PREDICTIONS(PREDICTED_DISEASE);
+CREATE INDEX IDX_CREATED_AT        ON SKIN_PREDICTIONS(CREATED_AT DESC);
+CREATE INDEX IDX_SEVERITY          ON SKIN_PREDICTIONS(SEVERITY_LEVEL);
+
+-- Sample insert for testing
+INSERT INTO SKIN_PREDICTIONS
+    (IMAGE_NAME, PREDICTED_DISEASE, CONFIDENCE_SCORE, SEVERITY_LEVEL,
+     RECOMMENDATION, PATIENT_NAME, PATIENT_AGE, STATUS)
+VALUES
+    ('test_image.jpg', 'Eczema', 88.50, 'LOW',
+     'Avoid irritants, keep skin moisturized.', 'Test Patient', 25, 'COMPLETED');
+
+COMMIT;
+
+-- View: Summary by disease
+CREATE OR REPLACE VIEW V_DISEASE_SUMMARY AS
+    SELECT
+        PREDICTED_DISEASE,
+        COUNT(*)                          AS TOTAL_CASES,
+        ROUND(AVG(CONFIDENCE_SCORE), 2)   AS AVG_CONFIDENCE,
+        MAX(CREATED_AT)                   AS LAST_DETECTED
+    FROM SKIN_PREDICTIONS
+    GROUP BY PREDICTED_DISEASE
+    ORDER BY TOTAL_CASES DESC;
+
+-- Query to verify
+SELECT * FROM V_DISEASE_SUMMARY;

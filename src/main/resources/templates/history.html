@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | SkinScan AI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <i class="fas fa-microscope"></i> SkinScan AI
+    </div>
+    <div class="nav-links">
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/history" class="active"><i class="fas fa-history"></i> History</a>
+        <a href="/h2-console" target="_blank"><i class="fas fa-database"></i> DB Console</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1><i class="fas fa-history"></i> Prediction History</h1>
+        <p>All skin disease analysis records stored in Oracle DB (H2 for dev).</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Stats Cards -->
+    <div class="stats-row" id="statsRow">
+        <!-- Filled by JS -->
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-table"></i> All Predictions
+            <input type="text" id="searchInput" placeholder="Search by patient / disease..." class="search-input" oninput="filterTable()"/>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>#ID</th>
+                            <th>Patient</th>
+                            <th>Age</th>
+                            <th>Predicted Disease</th>
+                            <th>Confidence</th>
+                            <th>Severity</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="8" class="text-muted text-center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Skin Disease Detection System &copy; 2024 | Built with Spring Boot, Java, HTML, CSS, JavaScript & ML</p>
+    <p>Developed by <strong>Ramanaboina Venkata Uday Kumar</strong></p>
+</footer>
+
+<script th:src="@{/js/history.js}"></script>
+</body>
+</html>

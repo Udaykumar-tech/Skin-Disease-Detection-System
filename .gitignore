@@ -1,0 +1,33 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Spring Boot
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+ml-service/model/*.h5
+ml-service/dataset/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
